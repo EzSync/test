@@ -87,13 +87,13 @@ proxies:
   down: 55 Mbps
 - name: https://alvin9999.com
   type: hysteria2
-  server: 198.247.124.187
-  port: 23456
-  password: dongtaiwang.com
-  up: 10
-  down: 10
-  sni: www.bing.com
-  skip-cert-verify: true
+  server: quick.634570.xyz
+  port: 34567
+  password: alvin9999.com
+  sni: quick.634570.xyz
+  skip-cert-verify: false
+  up: 10 Mbps
+  down: 10 Mbps
   alpn:
   - h3
   udp: true
