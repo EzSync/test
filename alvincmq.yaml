@@ -86,24 +86,30 @@ proxies:
   up: 11 Mbps
   down: 55 Mbps
 - name: https://alvin9999.com
-  type: hysteria2
+  type: hysteria
   server: quick.634570.xyz
-  port: 34567
-  password: alvin9999.com
+  port: 34568
+  auth-str: alvin9999.com
   sni: quick.634570.xyz
   skip-cert-verify: false
-  up: 10 Mbps
-  down: 10 Mbps
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
   alpn:
-  - h3
-  udp: true
+  - hysteria
 - name: https://alvin9999.com
-  type: hysteria2
-  server: 198.247.124.187
-  port: 23456
-  password: dongtaiwang.com
-  sni: www.bing.com
-  skip-cert-verify: true
+  type: tuic
+  server: quick2.634570.xyz
+  port: 33556
+  uuid: 4aa8b639-21ab-45df-acf3-1b9f9a605e35
+  password: alvin9999.com
+  sni: quick2.634570.xyz
   alpn:
   - h3
+  disable-sni: false
+  reduce-rtt: false
+  udp-relay-mode: native
+  congestion-controller: bbr
+  skip-cert-verify: false
+  ip-version: ipv4
   udp: true
