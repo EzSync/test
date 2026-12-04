@@ -86,18 +86,6 @@ proxies:
   up: 11 Mbps
   down: 55 Mbps
 - name: https://alvin9999.com
-  type: hysteria
-  server: quick.634570.xyz
-  port: 34568
-  auth-str: alvin9999.com
-  sni: quick.634570.xyz
-  skip-cert-verify: false
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  alpn:
-  - hysteria
-- name: https://alvin9999.com
   type: tuic
   server: quick2.634570.xyz
   port: 33556
