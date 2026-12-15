@@ -2,7 +2,7 @@ proxies:
 - name: https://alvin9999.com
   type: hysteria
   server: 62.210.70.191
-  port: 24667
+  port: 33221
   auth-str: dongtaiwang.com
   sni: bing.com
   skip-cert-verify: true
@@ -11,56 +11,6 @@ proxies:
   protocol: udp
   up: 11 Mbps
   down: 55 Mbps
-- name: https://alvin9999.com
-  type: hysteria2
-  server: 2001:bc8:32d7:17b::10
-  port: 22000
-  password: dongtaiwang.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: https://alvin9999.com
-  type: hysteria2
-  server: 2001:bc8:32d7:17b::11
-  port: 22000
-  password: dongtaiwang.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: https://alvin9999.com
-  type: hysteria2
-  server: 2001:bc8:32d7:17b::13
-  port: 22000
-  password: dongtaiwang.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: https://alvin9999.com
-  type: hysteria2
-  server: 2001:bc8:32d7:17b::15
-  port: 22000
-  password: dongtaiwang.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: https://alvin9999.com
-  type: hysteria2
-  server: 2001:bc8:32d7:17b::16
-  port: 22000
-  password: dongtaiwang.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
 - name: https://alvin9999.com
   type: hysteria
   server: 38.6.222.131
@@ -87,11 +37,23 @@ proxies:
   down: 55 Mbps
 - name: https://alvin9999.com
   type: hysteria
-  server: 204.202.24.20
+  server: 204.202.24.21
   port: 35678
   auth-str: dongtaiwang.com
-  up: 100 Mbps
-  down: 100 Mbps
+  up: 20 Mbps
+  down: 20 Mbps
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  protocol: udp
+- name: https://alvin9999.com
+  type: hysteria
+  server: 204.202.24.22
+  port: 35678
+  auth-str: dongtaiwang.com
+  up: 20 Mbps
+  down: 20 Mbps
   sni: www.bing.com
   skip-cert-verify: true
   alpn:
