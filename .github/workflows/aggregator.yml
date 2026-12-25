@@ -1,0 +1,53 @@
+name: Aggregator V2Ray Subscription
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout test repo
+        uses: actions/checkout@v4
+
+      - name: Checkout aggregator
+        uses: actions/checkout@v4
+        with:
+          repository: wzdnzd/aggregator
+          path: aggregator
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        working-directory: aggregator
+        run: |
+          pip install -r requirements.txt || pip install requests pyyaml
+
+      - name: Run collect (v2ray)
+        working-directory: aggregator
+        env:
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+        run: |
+          python subscribe/collect.py -t v2ray || true
+          ls -la
+
+      - name: Copy subscription to repo root
+        run: |
+          find aggregator -maxdepth 3 -type f \( -name "*v2ray*" -o -name "sub*.txt" \) -print
+          # TODO: confirm output filename after first run, then copy to v2ray.txt
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Update V2Ray subscription"
+          git push
